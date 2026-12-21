@@ -10,7 +10,7 @@ The `CI` workflow runs with read-only repository permissions:
 
 | Coverage | Ubuntu | Windows | macOS |
 |---|---:|---:|---:|
-| Python 3.10 portable unit suite | Yes | Yes | Yes |
+| Python 3.11 portable unit suite | Yes | Yes | Yes |
 | Locked `uv` dependency install | Yes | Yes | Yes |
 | Real ffmpeg local-file processing | Yes | Yes | Yes |
 | Japanese filename/content UTF-8 path | Yes | Yes | Yes |
@@ -20,8 +20,9 @@ The `CI` workflow runs with read-only repository permissions:
 | Tesseract OCR integration | Yes | No | No |
 | Locked dependency vulnerability audit | Yes | No | No |
 
-Python 3.10, 3.11, 3.12, 3.13, and 3.14 also run the standard-library unit suite on
-Ubuntu. The release job independently checks version/tag consistency, synchronized
+Python 3.10–3.14 run the standard-library unit suite on Ubuntu. The locked CLI
+requires Python 3.11 or later so it can use patched dependencies. The release
+job independently checks version/tag consistency, synchronized
 plugin payloads, portable tests, bundle creation, and a SHA-256 checksum.
 
 ## Deliberately not claimed by CI
