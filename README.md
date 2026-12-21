@@ -21,9 +21,9 @@ or a **local file** into artifacts an LLM agent can actually read:
 It ships both as a **command-line tool** and as a **Claude Code / Codex plugin** (the
 agent runs it for you and reads the result).
 
-> **The CLI and Codex skill run on their execution host.** Use a local host for
-> sensitive recordings. For public YouTube and X videos on a phone or PC browser,
-> see the [optional Google Colab notebook](docs/COLAB.md).
+> **The CLI and Codex skill run on their execution host.** To keep downloaded
+> video, transcription and OCR on your computer, run the tool in a local Codex
+> session or from the local CLI.
 > Version: **1.2.1** · License: MIT
 
 [![CI](https://github.com/Agedori1811/watch-video-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/Agedori1811/watch-video-codex/actions/workflows/ci.yml)
