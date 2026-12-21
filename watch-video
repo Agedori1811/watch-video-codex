@@ -1,11 +1,11 @@
 #!/usr/bin/env -S uv run --script
 # /// script
-# requires-python = ">=3.10"
+# requires-python = ">=3.11"
 # dependencies = [
 #   "faster-whisper>=1.1.0",
-#   "onnxruntime==1.19.2; python_version < '3.11'",
+#   "av>=18.1.1,<19",
 #   "yt-dlp[default,curl-cffi]>=2026.8.6",
-#   "Pillow>=10.0",
+#   "Pillow>=13.0",
 #   "numpy>=1.24",
 #   "pytesseract>=0.3.10",
 # ]
@@ -746,8 +746,9 @@ def ocr_frames(frames, frames_dir, tuned=False):
     for path, t in frames:
         im = Image.open(path)
         if tuned:
-            im = _prep_for_ocr(im)
-            text = pytesseract.image_to_string(im, config="--psm 6").strip()
+            text = pytesseract.image_to_string(_prep_for_ocr(im), config="--psm 6").strip()
+            if not text:
+                text = pytesseract.image_to_string(im, config="--psm 6").strip()
         else:
             text = pytesseract.image_to_string(im).strip()
         ocr_map[path] = text

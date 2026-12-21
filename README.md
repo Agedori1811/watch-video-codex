@@ -21,9 +21,9 @@ or a **local file** into artifacts an LLM agent can actually read:
 It ships both as a **command-line tool** and as a **Claude Code / Codex plugin** (the
 agent runs it for you and reads the result).
 
-> **Everything runs locally** — `yt-dlp` + `ffmpeg` + `faster-whisper` + `tesseract`.
-> No video or audio is sent to any cloud service. This is the whole point: recordings
-> often contain private or financial data.
+> **The CLI and Codex skill run on their execution host.** To keep downloaded
+> video, transcription and OCR on your computer, run the tool in a local Codex
+> session or from the local CLI.
 > Version: **1.2.1** · License: MIT
 
 [![CI](https://github.com/Agedori1811/watch-video-codex/actions/workflows/ci.yml/badge.svg)](https://github.com/Agedori1811/watch-video-codex/actions/workflows/ci.yml)
@@ -90,7 +90,7 @@ use a local Windows host when you want to use the PC's NVIDIA GPU.
 
 `yt-dlp` (including its default JavaScript challenge components and browser impersonation
 extra), `faster-whisper`, `Pillow`, `numpy`, and `pytesseract` are pulled automatically by
-`uv` on first run (Python 3.10+). Their complete transitive resolution and hashes are
+`uv` on first run (Python 3.11+). Their complete transitive resolution and hashes are
 committed in `watch-video.lock`; `uv run --locked --script watch-video …` refuses to
 silently re-resolve it. Or run the bootstrap:
 
@@ -345,8 +345,8 @@ python scripts/check_release.py       # version, lock, and bundle-source invaria
 bash scripts/build-skill.sh dist/watch.skill         # build the distributable bundle
 ```
 
-GitHub Actions runs native Ubuntu, Windows, and macOS jobs, plus Python 3.10–3.14
-compatibility checks. The cross-platform job processes a synthetic local clip and a
+GitHub Actions runs the locked CLI on Python 3.11 on Ubuntu, Windows and macOS,
+and runs standard-library tests on Python 3.10–3.14. The cross-platform job processes a synthetic local clip and a
 Japanese sidecar caption through the locked CLI; the broader Bash regression suite runs
 on Ubuntu. See [`docs/VERIFICATION.md`](docs/VERIFICATION.md) for the exact boundary and
 honest manual checks, and [`docs/RELEASING.md`](docs/RELEASING.md) for releases.
